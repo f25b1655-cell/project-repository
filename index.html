@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Security Analytics: Calculus in Malaysian Agriculture</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <header class="bg-emerald-700 text-white shadow-md py-6 px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="text-xs font-bold tracking-widest uppercase bg-emerald-600 px-3 py-1 rounded-full">SFM: Food Security Tech</span>
+                <h1 class="text-3xl font-extrabold mt-2">Biomath Growth Simulator</h1>
+            </div>
+            <div class="text-right bg-emerald-800/50 p-3 rounded-lg border border-emerald-600">
+                <p class="text-sm font-semibold text-emerald-200"><i class="fa-solid fa-location-dot mr-1"></i> Scenario: Malaysian Oil Palm Yield</p>
+                <p class="text-xs text-emerald-300">Application of f'(x) Derivatives</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-1 space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-3">
+                    <i class="fa-solid fa-seedling text-emerald-600"></i> The Bioscience Problem
+                </h2>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    Optimizing harvest cycles is critical for food security and economic sustainability in Malaysia. Fresh Fruit Bunches (FFB) follow a sigmoidal growth curve. 
+                </p>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    By calculating the <strong>first derivative $f'(x)$</strong>, agronomists identify the exact week of the <strong>Inflection Point</strong>—where the growth rate peaks. Harvesting right after this deceleration begins ensures maximum biomass yield before oil quality degrades.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-3">
+                    <i class="fa-solid fa-calculator text-blue-600"></i> Mathematical Modeling
+                </h2>
+                
+                <div class="space-y-4">
+                    <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-emerald-500">
+                        <span class="text-xs font-bold text-slate-500 block uppercase">Yield Function f(x)</span>
+                        <p class="text-md font-mono font-bold text-slate-800 mt-1">f(x) = L / (1 + e^(-k(x - x0)))</p>
+                        <p class="text-xs text-slate-500 mt-1">Models Cumulative FFB Weight (kg) over time $x$ (weeks).</p>
+                    </div>
+
+                    <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-blue-500">
+                        <span class="text-xs font-bold text-slate-500 block uppercase">Derivative f'(x) [Growth Rate]</span>
+                        <p class="text-md font-mono font-bold text-slate-800 mt-1">f'(x) = k · f(x) · (1 - f(x)/L)</p>
+                        <p class="text-xs text-slate-500 mt-1">Calculates instantaneous speed of growth (kg/week).</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <span class="text-xs font-semibold text-slate-500 block mb-2">Model Parameters (Based on MPOB Data):</span>
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                        <div class="bg-slate-100 p-2 rounded"><strong>L (Max)</strong><br>25.0 kg</div>
+                        <div class="bg-slate-100 p-2 rounded"><strong>k (Rate)</strong><br>0.28</div>
+                        <div class="bg-slate-100 p-2 rounded"><strong>x₀ (Midpoint)</strong><br>12 Weeks</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-100 p-4 rounded-xl text-xs text-slate-500 flex items-start gap-2">
+                <i class="fa-solid fa-database mt-0.5"></i>
+                <div>
+                    <strong>Data Reference:</strong> Growth curve metrics adapted from biological yield parameters published in the <em>Malaysian Palm Oil Board (MPOB) Journal of Oil Palm Research</em> via the static database frameworks of <strong>"MPOB Palm Hub Economics Statistics"</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col h-full justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h2 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-chart-line text-emerald-600 mr-2"></i>Interactive Yield & Dynamics Curve</h2>
+                        <span class="text-xs bg-amber-100 text-amber-800 font-medium px-2 py-1 rounded shadow-2xs animate-pulse">
+                            <i class="fa-solid fa-pointer mr-1"></i> Click anywhere on the plot lines
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4">Visualizing Cumulative Bunch Weight (kg) vs. Dynamic Growth Rate (kg/week) over a 24-week development cycle.</p>
+                </div>
+
+                <div class="relative min-h-[350px] w-full flex-grow">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <div id="telemetryBox" class="bg-linear-to-r from-slate-900 to-slate-800 text-white p-6 rounded-2xl shadow-md transition-all duration-300 transform border-b-4 border-emerald-500">
+                <div id="defaultPrompt" class="text-center py-4">
+                    <i class="fa-solid fa-arrow-pointer text-3xl text-emerald-400 mb-2 bounce"></i>
+                    <p class="font-medium text-lg">Click a data point on the graph above</p>
+                    <p class="text-sm text-slate-400">To compute the dynamic biological derivative $f'(x)$ at that point</p>
+                </div>
+
+                <div id="telemetryContent" class="hidden">
+                    <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
+                        <h3 class="text-lg font-bold tracking-wide text-emerald-400 uppercase"><i class="fa-solid fa-calculator mr-2"></i>Calculus Calculus Calculator Output</h3>
+                        <span id="telemetryWeek" class="bg-emerald-600 text-white font-bold px-3 py-1 rounded-md text-sm">Week X</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <div>
+                            <div class="grid grid-cols-2 gap-4 mb-2">
+                                <div>
+                                    <span class="text-xs text-slate-400 block uppercase font-semibold">Weight $f(x)$</span>
+                                    <span id="telemetryWeight" class="text-2xl font-black text-white">0.00 kg</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block uppercase font-semibold">Growth Rate $f'(x)$</span>
+                                    <span id="telemetryRate" class="text-2xl font-black text-blue-400">0.00 kg/wk</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 p-2.5 bg-slate-800 rounded-lg border border-slate-700 font-mono text-xs text-emerald-300">
+                                <span>Instantaneous Equation Result: </span><br>
+                                <span id="mathTrace" class="text-white">f'(x) = ...</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/50">
+                            <span class="text-xs font-bold text-amber-400 block uppercase mb-1"><i class="fa-solid fa-comment-dots mr-1"></i> Agronomist Insight (Layman Terms)</span>
+                            <p id="laymanExplanation" class="text-sm text-slate-200 leading-relaxed">Select a point to see analysis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-center py-4 text-xs mt-auto border-t border-slate-800">
+        Food Security (SFM) Interactive Bioscience Toolkit &bull; Built with Chart.js & Tailwind
+    </footer>
+
+    <script>
+        // Mathematical Constants for the Model (Richards/Logistic Curve fit to typical Elaeis guineensis FFB)
+        const L = 25.0;   // Carrying capacity / Maximum weight of bunch in kg
+        const k = 0.28;   // Growth rate coefficient 
+        const x0 = 12.0;  // Inflection point (week where growth rate peaks)
+
+        // Generate Data arrays for the 24-week lifecycle
+        const weeks = [];
+        const weightData = [];
+        const rateData = [];
+
+        for (let x = 0; x <= 24; x += 0.5) { // 0.5 week intervals for smooth curve resolution
+            weeks.push(x);
+            
+            // Logistic Growth Function: f(x)
+            const fx = L / (1 + Math.exp(-k * (x - x0)));
+            weightData.push(fx);
+
+            // First Derivative Function: f'(x)
+            const dfx = k * fx * (1 - (fx / L));
+            rateData.push(dfx);
+        }
+
+        // Initialize Chart.js
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: weeks,
+                datasets: [
+                    {
+                        label: 'Bunch Weight f(x) [kg]',
+                        data: weightData,
+                        borderColor: '#10b981', // Emerald 500
+                        backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                        borderWidth: 3,
+                        yAxisID: 'yWeight',
+                        tension: 0.2,
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                        fill: true
+                    },
+                    {
+                        label: "Growth Rate f'(x) [kg/week]",
+                        data: rateData,
+                        borderColor: '#3b82f6', // Blue 500
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        yAxisID: 'yRate',
+                        tension: 0.2,
+                        pointRadius: 0,
+                        pointHoverRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { weight: 'bold', size: 11 } }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        callbacks: {
+                            title: (context) => `Week ${context[0].label}`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Time Elapsed Since Fruit Set (Weeks)', font: { weight: 'bold' } },
+                        grid: { color: '#e2e8f0' }
+                    },
+                    yWeight: {
+                        type: 'linear',
+                        position: 'left',
+                        title: { display: true, text: 'Cumulative Weight (kg)', font: { weight: 'bold', color: '#10b981' } },
+                        min: 0,
+                        max: 28
+                    },
+                    yRate: {
+                        type: 'linear',
+                        position: 'right',
+                        title: { display: true, text: 'Growth Velocity (kg / Week)', font: { weight: 'bold', color: '#3b82f6' } },
+                        min: 0,
+                        max: 2,
+                        grid: { drawOnChartArea: false } // Avoid cluttering grid lines
+                    }
+                },
+                // Trigger action when user clicks anywhere inside the canvas plot matrix
+                onClick: (evt, activeElements) => {
+                    if (activeElements.length > 0) {
+                        const index = activeElements[0].index;
+                        updateTelemetry(index);
+                    }
+                }
+            }
+        });
+
+        // Interactive UI Functionality 
+        function updateTelemetry(index) {
+            const week = weeks[index];
+            const weight = weightData[index];
+            const rate = rateData[index];
+
+            // Hide initial prompt, reveal calculations
+            document.getElementById('defaultPrompt').classList.add('hidden');
+            document.getElementById('telemetryContent').classList.remove('hidden');
+
+            // Inject values into HTML targets
+            document.getElementById('telemetryWeek').innerText = `Week ${week.toFixed(1)}`;
+            document.getElementById('telemetryWeight').innerText = `${weight.toFixed(2)} kg`;
+            document.getElementById('telemetryRate').innerText = `${rate.toFixed(2)} kg/wk`;
+            
+            // Formula calculation readout string
+            document.getElementById('mathTrace').innerText = `f'(${week.toFixed(1)}) = 0.28 × ${weight.toFixed(2)} × (1 - ${weight.toFixed(2)} / 25.0)`;
+
+            // Formulate descriptive agronomist breakdown
+            let insight = "";
+            if (week < 8) {
+                insight = "The bunch is in its lag/early growth phase. Cells are dividing but adding minimal bulk mass. The rate of change f'(x) is low; harvesting now yields no commercial food value.";
+            } else if (week >= 8 && week < 11.5) {
+                insight = "The fruit bunch is experiencing exponential growth acceleration! The derivative f'(x) is rising sharply every week, meaning the crop is packing on food mass faster by the day.";
+            } else if (week >= 11.5 && week <= 12.5) {
+                insight = "CRITICAL MILESTONE: The Inflection Point ($x \\approx 12$). The growth derivative $f'(x)$ peaks right here at roughly 1.75 kg/week. The plant is maximizing conversion speed.";
+            } else if (week > 12.5 && week < 18) {
+                insight = "Growth is in the deceleration phase. Total weight $f(x)$ increases, but the rate of change $f'(x)$ drops. The bunch is filling with oil reserves, approaching optimal structural harvest maturity.";
+            } else {
+                insight = "The bunch has reached saturation limits ($L = 25$ kg). The derivative $f'(x)$ falls near 0, meaning growth has effectively flattened out. Delaying harvesting risks crop spoilage or pest losses.";
+            }
+            
+            document.getElementById('laymanExplanation').innerHTML = insight;
+
+            // Highlight animation for user response validation
+            const box = document.getElementById('telemetryBox');
+            box.classList.add('scale-[1.01]', 'border-blue-400');
+            setTimeout(() => box.classList.remove('scale-[1.01]', 'border-blue-400'), 250);
+        }
+    </script>
+</body>
+</html>
